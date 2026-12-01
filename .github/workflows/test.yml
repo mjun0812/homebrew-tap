@@ -1,0 +1,58 @@
+name: Test
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  style:
+    runs-on: macos-26
+    timeout-minutes: 15
+    steps:
+      - uses: Homebrew/actions/setup-homebrew@b4c226ae32acab42c7c2c0745ad224a1e9958022 # 2026.11.30.1
+        with:
+          stable: true
+      - run: brew style mjun0812/tap
+      - run: brew audit --tap=mjun0812/tap
+
+  jafix:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [macos-26, ubuntu-24.04, ubuntu-24.04-arm]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 15
+    steps:
+      - uses: Homebrew/actions/setup-homebrew@b4c226ae32acab42c7c2c0745ad224a1e9958022 # 2026.11.30.1
+        with:
+          stable: true
+      - run: brew install mjun0812/tap/jafix
+      - run: brew test mjun0812/tap/jafix
+
+  bookmarkbridge:
+    runs-on: macos-26
+    timeout-minutes: 15
+    steps:
+      - uses: Homebrew/actions/setup-homebrew@b4c226ae32acab42c7c2c0745ad224a1e9958022 # 2026.11.30.1
+        with:
+          stable: true
+      - run: brew install --cask mjun0812/tap/bookmarkbridge
+      - name: Check the installed app and extension
+        run: |
+          app=/Applications/BookmarkBridge.app
+          if xattr -lr "$app" | grep -q com.apple.quarantine; then
+            echo "The app is still quarantined." >&2
+            exit 1
+          fi
+          codesign --verify --strict --deep "$app"
+          test -f "$(brew --prefix)/share/bookmarkbridge/ChromeExtension/manifest.json"
+      - run: brew uninstall --cask --zap mjun0812/tap/bookmarkbridge
+      - name: Check that the app and the extension folder are gone
+        run: |
+          test ! -e /Applications/BookmarkBridge.app
+          test ! -e "$(brew --prefix)/share/bookmarkbridge"
