@@ -7,8 +7,10 @@ class Jafix < Formula
   on_macos do
     depends_on arch: :arm64
 
-    url "https://github.com/mjun0812/jafix/releases/download/v#{version}/jafix-aarch64-apple-darwin.tar.gz"
-    sha256 "3d61295d32955cc68f61c3f4eada9ac5dc297c04a5e862dc5c3ad3bc97cf3469"
+    on_arm do
+      url "https://github.com/mjun0812/jafix/releases/download/v#{version}/jafix-aarch64-apple-darwin.tar.gz"
+      sha256 "3d61295d32955cc68f61c3f4eada9ac5dc297c04a5e862dc5c3ad3bc97cf3469"
+    end
   end
 
   on_linux do
