@@ -45,7 +45,7 @@ jobs:
       - name: Check the installed app and extension
         run: |
           app=/Applications/BookmarkBridge.app
-          if xattr -lr "$app" | grep -q com.apple.quarantine; then
+          if grep -q com.apple.quarantine < <(xattr -lr "$app"); then
             echo "The app is still quarantined." >&2
             exit 1
           fi
