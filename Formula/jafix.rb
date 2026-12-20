@@ -7,20 +7,20 @@ class Jafix < Formula
     depends_on arch: :arm64
 
     on_arm do
-      url "https://github.com/mjun0812/jafix/releases/download/v0.0.10/jafix-aarch64-apple-darwin.tar.gz"
-      sha256 "812213c96d9677e8c63bdde5c18a6597f9d28c22c7e26873831e48cd8f7d53df"
+      url "https://github.com/mjun0812/jafix/releases/download/v0.1.0/jafix-aarch64-apple-darwin.tar.gz"
+      sha256 "4a74c1ba1e1b51df738914e6748f5f806c0ce2e6a785eeec6a0fb62ddec14849"
     end
   end
 
   on_linux do
     on_arm do
-      url "https://github.com/mjun0812/jafix/releases/download/v0.0.10/jafix-aarch64-unknown-linux-musl.tar.gz"
-      sha256 "7bbce29f2297e027d7a422c4ee3c0e4567841decacf082a26bf90f715fcd209f"
+      url "https://github.com/mjun0812/jafix/releases/download/v0.1.0/jafix-aarch64-unknown-linux-musl.tar.gz"
+      sha256 "d7225d7dc7d89684ea2a43ecbd79b644ec6d1b30be1bdf669dbd1abcd92e2ff5"
     end
 
     on_intel do
-      url "https://github.com/mjun0812/jafix/releases/download/v0.0.10/jafix-x86_64-unknown-linux-musl.tar.gz"
-      sha256 "86fc104dcaa5a6a99986fb5fbad7e39347246a2a03c0252e9fe2bc8931245ee6"
+      url "https://github.com/mjun0812/jafix/releases/download/v0.1.0/jafix-x86_64-unknown-linux-musl.tar.gz"
+      sha256 "3e94453066c37689b156fa01b72afb4c082bc2b148f6c132b3e49f2ef0ee9ba4"
     end
   end
 
