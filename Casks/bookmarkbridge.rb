@@ -1,6 +1,6 @@
 cask "bookmarkbridge" do
-  version "0.9.0"
-  sha256 "07a28391f4aaadd767d502e1f98956a81ea2117fa8878afdb2f9b8eb32df36ec"
+  version "0.10.0"
+  sha256 "b660420f5acb7581c36ff93e7aaa7954c393be2d72139c4a775f4917943e0831"
 
   url "https://github.com/mjun0812/BookmarkBridge/releases/download/v#{version}/BookmarkBridge.zip"
   name "BookmarkBridge"
